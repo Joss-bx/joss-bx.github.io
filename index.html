@@ -6,6 +6,10 @@
   <title>Joss Xiu · Applied Data Science &amp; Business Analytics</title>
   <meta name="description" content="Joss Xiu’s portfolio of applied data science, business analytics, and reproducible case studies.">
   <meta name="theme-color" content="#151b36">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Joss Xiu · Data Science &amp; Business Analytics Portfolio">
+  <meta property="og:description" content="Explore five reproducible case studies, including an interactive credit card application analysis and a sample operations report.">
+  <meta property="og:url" content="https://joss-bx.github.io/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -48,6 +52,7 @@
     .hero-role { color: var(--blue); font-weight: 700; font-size: .91rem; letter-spacing: .02em; }
     h1 { font: 400 clamp(4.7rem, 9vw, 8.3rem)/.91 var(--serif); letter-spacing: -.045em; margin: .26em 0 .18em; }
     .hero-intro { max-width: 36ch; font-size: clamp(1.06rem, 1.6vw, 1.25rem); color: #e0e6f7; line-height: 1.62; }
+    .hero-detail { max-width: 47ch; margin-top: .8rem; color: #c4cfea; font-size: .97rem; line-height: 1.62; }
     .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .95rem 1.5rem; margin-top: 1.85rem; }
     .button { display: inline-flex; align-items: center; justify-content: center; min-height: 45px; padding: .65rem 1.08rem; border: 1px solid transparent; border-radius: .7rem; font-weight: 700; font-size: .94rem; text-decoration: none; }
     .button-primary { background: var(--blue); color: #1c2b52; }
@@ -58,17 +63,23 @@
     .analysis-head { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; }
     .analysis h2 { font: 400 clamp(1.7rem, 3.2vw, 2.5rem)/1.05 var(--serif); }
     .analysis small { color: #c5d0ef; font-size: .84rem; }
+    .icon { width: 1.15rem; height: 1.15rem; flex: none; vertical-align: -.2rem; }
+    .analysis-head .icon { color: var(--blue); margin-right: .32rem; }
     .segments { display: flex; gap: .3rem; width: fit-content; max-width: 100%; padding: .2rem; margin: 1rem 0; border-radius: .55rem; background: #304068; }
     .segments button { appearance: none; border: 0; padding: .3rem .68rem; border-radius: .38rem; background: transparent; color: #e0e8fa; font: 650 .86rem/1.5 var(--sans); cursor: pointer; white-space: nowrap; }
     .segments button[aria-pressed="true"] { background: var(--blue); color: #1c2b52; }
     .stages { display: grid; gap: .72rem; margin: 0; padding: 0; list-style: none; }
     .stage-label { display: flex; justify-content: space-between; gap: .65rem; margin-bottom: .22rem; color: #edf1ff; font-size: .89rem; }
     .stage-label strong { font-variant-numeric: tabular-nums; }
+    .stage-values { display: flex; align-items: baseline; gap: .45rem; white-space: nowrap; }
+    .stage-label .conversion { min-width: 3.2rem; color: #cbd7ff; font-size: .77rem; text-align: right; font-variant-numeric: tabular-nums; }
+    .stage-label .conversion:empty { display: none; }
     .track { display: block; height: 6px; overflow: hidden; border-radius: 99px; background: #4a5e86; }
     .bar { display: block; width: var(--extent); height: 100%; border-radius: inherit; background: var(--blue); transition: width .25s ease; }
     .stages li:nth-child(3) .bar { background: var(--gold); }
     .metric { display: flex; align-items: center; justify-content: space-between; gap: .65rem; min-height: 3rem; margin-top: .88rem; padding-top: .7rem; border-top: 1px solid #596a8f; color: #e2e9fb; font-size: .89rem; }
     .metric strong { color: var(--gold); font: 400 2rem/1 var(--serif); }
+    .chart-note { margin-top: .55rem; color: #c5d0ef; font-size: .83rem; line-height: 1.45; }
     .section { padding-block: clamp(3.1rem, 6vw, 5.7rem); }
     .section-head { display: flex; justify-content: space-between; gap: .75rem 2rem; align-items: end; flex-wrap: wrap; margin-bottom: 1.55rem; }
     .section h2 { font: 400 clamp(3rem, 6vw, 5rem)/.98 var(--serif); letter-spacing: -.035em; }
@@ -90,6 +101,16 @@
     .comparison div:first-child { border-color: #e8d2ae; background: #fbf3e5; }
     .comparison dt { font-weight: 700; font-size: .94rem; }
     .comparison dd { margin: .15rem 0 0; font: 400 clamp(2.6rem, 5vw, 4.1rem)/1 var(--serif); letter-spacing: -.035em; }
+    .report { display: grid; grid-template-columns: .82fr 1.18fr; gap: 1rem 2rem; align-items: center; margin-top: 1.15rem; padding: clamp(1.1rem, 3vw, 2rem); border: 1px solid #d5def3; border-radius: 1.05rem; background: #edf0fa; }
+    .report h3 { font: 400 clamp(1.7rem, 3vw, 2.25rem)/1.05 var(--serif); }
+    .report h3 .icon { color: var(--accent); margin-right: .32rem; }
+    .report p { margin: .28rem 0 .55rem; color: var(--muted); font-size: .89rem; }
+    .report .text-link { color: var(--accent); font-size: .92rem; }
+    .report-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; margin: 0; }
+    .report-metrics div { min-width: 0; padding: .7rem .75rem; border-radius: .65rem; background: #fafbff; }
+    .report-metrics div:first-child { background: #fbf3e5; }
+    .report-metrics dt { color: var(--muted); font-size: .83rem; line-height: 1.3; }
+    .report-metrics dd { margin: .16rem 0 0; font-size: clamp(1rem, 2vw, 1.28rem); font-weight: 700; font-variant-numeric: tabular-nums; }
     .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; margin-top: 1.15rem; }
     .card { display: flex; flex-direction: column; padding: clamp(1rem, 2vw, 1.4rem); border: 1px solid var(--line); border-radius: 1.05rem; background: var(--white); color: inherit; text-decoration: none; }
     .card:hover { border-color: #8295c8; box-shadow: 0 .4rem 1.15rem #23375b0c; }
@@ -127,7 +148,7 @@
       .hero { border-radius: 1.2rem; padding: 1.35rem; }
       h1 { font-size: clamp(4rem, 15vw, 6rem); }
       .hero-actions { margin-top: 1.2rem; }
-      .feature, .projects { grid-template-columns: 1fr; }
+      .feature, .projects, .report { grid-template-columns: 1fr; }
       .role { grid-template-columns: 1fr; gap: .1rem; }
       .feature-figure { grid-row: 1; }
     }
@@ -150,7 +171,8 @@
       <div>
         <p class="hero-role">Applied Data Science &amp; Business Analytics</p>
         <h1 id="name">Joss Xiu</h1>
-        <p class="hero-intro">I’m a Cornell student with an economics background. I use data to find where a process gets stuck and help teams decide what to fix or test.</p>
+        <p class="hero-intro">I study sustainable business and economic policy at Cornell. With an economics degree from Ohio State, I use data to find where processes get stuck and help teams decide what to fix or test.</p>
+        <p class="hero-detail">At Capgemini, I analyzed credit card applications and built weekly operations reporting. My research at Ohio State explored digital adoption and behavioral decisions.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#work">Explore my projects</a>
           <a class="text-link" href="https://github.com/Joss-bx">GitHub profile</a>
@@ -159,7 +181,7 @@
 
       <section class="analysis" aria-labelledby="funnel-title">
         <div class="analysis-head">
-          <h2 id="funnel-title">Application funnel</h2>
+          <h2 id="funnel-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h12M4 18h7"/></svg>Credit card applications</h2>
           <small>Synthetic data · 14-day window</small>
         </div>
         <div class="segments" role="group" aria-label="Application channel">
@@ -168,12 +190,13 @@
           <button type="button" data-channel="branch" aria-pressed="false">Branch</button>
         </div>
         <ol class="stages" aria-label="Application stage counts">
-          <li><div class="stage-label"><span>Submitted</span><strong>2,573</strong></div><span class="track" aria-hidden="true"><span class="bar" style="--extent:100%"></span></span></li>
-          <li><div class="stage-label"><span>Verification started</span><strong>2,305</strong></div><span class="track" aria-hidden="true"><span class="bar" style="--extent:89.6%"></span></span></li>
-          <li><div class="stage-label"><span>Verified</span><strong>1,669</strong></div><span class="track" aria-hidden="true"><span class="bar" style="--extent:64.9%"></span></span></li>
-          <li><div class="stage-label"><span>Approved</span><strong>1,190</strong></div><span class="track" aria-hidden="true"><span class="bar" style="--extent:46.2%"></span></span></li>
+          <li><div class="stage-label"><span>Submitted</span><span class="stage-values"><strong>2,573</strong><span class="conversion"></span></span></div><span class="track" aria-hidden="true"><span class="bar" style="--extent:100%"></span></span></li>
+          <li><div class="stage-label"><span>Started verification</span><span class="stage-values"><strong>2,305</strong><span class="conversion">89.6%</span></span></div><span class="track" aria-hidden="true"><span class="bar" style="--extent:89.6%"></span></span></li>
+          <li><div class="stage-label"><span>Completed verification</span><span class="stage-values"><strong>1,669</strong><span class="conversion">72.4%</span></span></div><span class="track" aria-hidden="true"><span class="bar" style="--extent:64.9%"></span></span></li>
+          <li><div class="stage-label"><span>Approved</span><span class="stage-values"><strong>1,190</strong><span class="conversion">71.3%</span></span></div><span class="track" aria-hidden="true"><span class="bar" style="--extent:46.2%"></span></span></li>
         </ol>
-        <p class="metric" aria-live="polite"><span>Verification completion</span><strong>72.4%</strong></p>
+        <p class="chart-note">Each step’s percentage is based on the previous step.</p>
+        <p class="metric" aria-live="polite"><span>Approved within 14 days</span><strong>46.2%</strong></p>
       </section>
     </section>
 
@@ -189,7 +212,6 @@
           <p>Where should an operations team investigate first? I compare web and branch verification, reconcile weekly backlog movements, and turn the findings into a review plan.</p>
           <div class="feature-actions">
             <a class="button button-dark" href="https://github.com/Joss-bx/data-science-portfolio/blob/main/case-studies/application-funnel.md">Read the case study</a>
-            <a class="text-link" href="https://github.com/Joss-bx/data-science-portfolio/blob/main/examples/verification-weekly-brief.md">Sample weekly brief</a>
           </div>
         </div>
         <figure class="feature-figure" aria-labelledby="comparison-title">
@@ -200,6 +222,19 @@
           </dl>
           <figcaption>In this synthetic cohort, 450 of the 636 unfinished verifications were web applications.</figcaption>
         </figure>
+      </article>
+
+      <article class="report" aria-labelledby="report-title">
+        <div>
+          <h3 id="report-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg>Weekly operations report</h3>
+          <p>Synthetic data · Week ending April 7, 2025</p>
+          <a class="text-link" href="https://github.com/Joss-bx/data-science-portfolio/blob/main/examples/verification-weekly-brief.md">Read the full report</a>
+        </div>
+        <dl class="report-metrics">
+          <div><dt>Open verifications</dt><dd>743 to 814</dd></div>
+          <div><dt>Entered backlog</dt><dd>190</dd></div>
+          <div><dt>Cleared backlog</dt><dd>119</dd></div>
+        </dl>
       </article>
 
       <div class="projects">
@@ -290,8 +325,11 @@
         for (const [index, stage] of stages.entries()) {
           stage.querySelector("strong").textContent = number.format(counts[index]);
           stage.querySelector(".bar").style.setProperty("--extent", `${100 * counts[index] / counts[0]}%`);
+          if (index > 0) {
+            stage.querySelector(".conversion").textContent = percent.format(counts[index] / counts[index - 1]);
+          }
         }
-        metric.textContent = percent.format(counts[2] / counts[1]);
+        metric.textContent = percent.format(counts[3] / counts[0]);
       });
     }
   </script>
